@@ -7,6 +7,10 @@ from app.services.water_quality import WaterQualityService
 from app.services.plankton_survey import PlanktonSurveyService
 from app.services.benthos_survey import BenthosSurveyService
 from app.services.sediment_analysis import SedimentAnalysisService
+from app.services.sediment_core import SedimentCoreService
+from app.services.core_aliquot import CoreAliquotService
+from app.services.lab_receipt import LabReceiptService
+from app.services.core_contamination import CoreContaminationService
 from app.services.nutrient_monitor import NutrientMonitorService
 from app.services.red_tide_alert import RedTideAlertService
 from app.services.meteorological_obs import MeteorologicalObsService
@@ -27,6 +31,10 @@ SERVICES: dict[str, BaseModuleService] = {
     "plankton_survey": PlanktonSurveyService(),
     "benthos_survey": BenthosSurveyService(),
     "sediment_analysis": SedimentAnalysisService(),
+    "sediment_core": SedimentCoreService(),
+    "core_aliquot": CoreAliquotService(),
+    "lab_receipt": LabReceiptService(),
+    "core_contamination": CoreContaminationService(),
     "nutrient_monitor": NutrientMonitorService(),
     "red_tide_alert": RedTideAlertService(),
     "meteorological_obs": MeteorologicalObsService(),

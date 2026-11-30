@@ -167,8 +167,15 @@ async function submitCreate() {
 
 async function runAction(action: string, row: EntryRow) {
   errorMessage.value = ''
+  const prompt = meta.promptActions?.[action]
+  let remark: string | undefined
+  if (prompt) {
+    const input = window.prompt(prompt)
+    if (input === null) return
+    remark = input
+  }
   try {
-    const result = await applyAction(meta.key, Number(row.id), action)
+    const result = await applyAction(meta.key, Number(row.id), action, remark)
     if (!result.ok) throw new Error(result.message)
     await reload()
   } catch (error) {
